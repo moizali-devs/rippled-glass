@@ -1,6 +1,6 @@
 // npm run check   (after npm run build)
 // Scrolls to the end and back at four window sizes and compares the frames pixel for pixel, tests the links,
-// then opens the still versions.
+// then opens the still versions, also after losing the graphics context half way.
 import fs from 'node:fs';
 import { DESKTOP, PHONE, launch, open, serve } from './browser.mjs';
 
@@ -121,20 +121,44 @@ for (const [name, options] of Object.entries(SIZES)) {
   await page.context().close();
 }
 
-const still = async (browser, name, target, options) => {
-  const page = await open(browser, target, options);
-  const ok = await page.evaluate(
+const isStill = (page) =>
+  page.evaluate(
     () =>
       document.documentElement.classList.contains('still') &&
       [...document.querySelectorAll('.beat')].every(
         (e) => getComputedStyle(e).visibility === 'visible' && getComputedStyle(e).opacity === '1',
       ),
   );
+const still = async (browser, name, target, options) => {
+  const page = await open(browser, target, options);
   await page.screenshot({ path: `${OUT}/${name}.png`, fullPage: true });
-  report(`${name}: still page with every caption`, ok && !page.log.length, page.log.join(' | '));
+  report(`${name}: still page with every caption`, (await isStill(page)) && !page.log.length, page.log.join(' | '));
+  await page.context().close();
+};
+// the graphics context goes away in the middle of a visit; a resize afterwards must not bring the scene back
+const lost = async (name, options, at, beat) => {
+  const page = await open(browser, url, options);
+  await scroll(page, at);
+  await page.evaluate(() =>
+    document.getElementById('stage').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext(),
+  );
+  await page.waitForTimeout(400);
+  const onScreen = await page.evaluate(
+    (beat) => Math.abs(document.querySelector(`[data-beat=${beat}]`).getBoundingClientRect().top) < 2,
+    beat,
+  );
+  const { width, height } = options.viewport;
+  await page.setViewportSize({ width: width - 20, height });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${OUT}/context-lost-${name}.png`, fullPage: true });
+  report(`${name}, graphics context lost: still page with every caption`, await isStill(page));
+  report(`${name}, graphics context lost: the reader keeps their place`, onScreen, beat);
+  await page.context().close();
 };
 await still(browser, 'reduced-motion', url, { ...DESKTOP, reducedMotion: 'reduce' });
 await still(browser, 'still-phone', `${url}?still`, PHONE);
+await lost('desktop', DESKTOP, 0.6, 'guard');
+await lost('phone', PHONE, 0.5, 'rules'); // between two captions
 await browser.close();
 
 const noGL = await launch(['--disable-gpu', '--disable-3d-apis']); // WebGL really switched off

@@ -117,7 +117,7 @@ tools/                checks, performance, README pictures, offline generators
 
 | Command | What it does |
 | --- | --- |
-| `npm run check` | Compares frames scrolling down and up at four window sizes, tests the links and the still versions |
+| `npm run check` | Compares frames scrolling down and up at four window sizes, tests the links and the still versions, including losing the graphics mid-visit |
 | `npm run contrast` | Measures text contrast against the picture behind the words |
 | `npm run perf` | Frame pacing over a full scroll, and the cost of single frames |
 | `npm run stills` | Takes the photographs for the still version |
@@ -159,6 +159,7 @@ Measured in Chromium on Windows, on a desktop with an AMD RX 9070 XT and a 60 Hz
 
 - **Reduced motion** gets a still page: a photograph of each beat with the same words and normal scrolling.
 - **No WebGL 2**, or no support for the float textures the light needs, gets the same still page. Add `?still` to the address to see it.
+- **Graphics lost mid-visit** switches to the still page too, at the beat you were reading.
 - **No JavaScript** leaves the still page as well.
 - The text is real HTML, the canvas is hidden from screen readers, links show a clear focus ring, and the first Tab stop skips to the contact links.
 - **Text contrast** is measured with `npm run contrast`. The worst 1% of samples stay at 4.5 to 1 or better in most places. The lowest are 4.2 (DevLens on a phone, just before its text fades) and 4.4 (reviews and contact on a wide screen).

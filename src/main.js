@@ -37,8 +37,27 @@ const DESIGN = { wide: 1.6, tall: 390 / 844 },
   FOV = 30,
   STEP = { wide: [0, 9, 18, 27, 39, 48, 57, 66], tall: [0, 5.3, 10.6, 15.9, 21.2, 26.5, 31.8, 37.1] };
 
+// the plain page underneath: every beat with its photograph
+function showStill(ready) {
+  root.classList.remove('live');
+  root.classList.add('still');
+  for (const beat of document.querySelectorAll('.beat')) beat.removeAttribute('style');
+  root.dataset.ready = ready;
+}
+
 async function live() {
   history.scrollRestoration = 'manual';
+  let raf = 0,
+    lost = false;
+  // the graphics context can vanish mid-visit: carry on as the still page, at the beat on screen
+  canvas.addEventListener('webglcontextlost', () => {
+    const p = scrollY / Math.max(1, root.scrollHeight - innerHeight);
+    const reading = ORDER.findLast((_, i) => i === 0 || local(i, p) >= -0.22); // captions start to appear at -0.22
+    lost = true;
+    cancelAnimationFrame(raf);
+    showStill('lost');
+    document.querySelector(`[data-beat=${reading}]`).scrollIntoView();
+  });
   const breathe = () => new Promise((ok) => setTimeout(ok)),
     t0 = performance.now();
   const r = new WebGLRenderer({
@@ -281,14 +300,8 @@ async function live() {
   });
   const frames = [];
   let last = 0,
-    raf = 0,
     forced = null,
     born = 0;
-  canvas.addEventListener('webglcontextlost', () => {
-    cancelAnimationFrame(raf);
-    root.classList.remove('live');
-    root.classList.add('still');
-  });
   const frame = (tm) => {
     raf = requestAnimationFrame(frame);
     const raw = tm - last;
@@ -312,19 +325,23 @@ async function live() {
     raf = requestAnimationFrame(frame);
   };
   document.addEventListener('visibilitychange', () => {
-    document.hidden ? cancelAnimationFrame(raf) : run();
+    if (document.hidden || lost) cancelAnimationFrame(raf);
+    else run();
   });
   let rt;
   addEventListener('resize', () => {
     clearTimeout(rt);
-    rt = setTimeout(pick, 120);
+    rt = setTimeout(() => {
+      if (!lost) pick();
+    }, 120);
   });
+  if (lost) return;
   draw(sc.p);
   cap(sc.p);
   run();
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
-      root.dataset.ready = '1';
+      if (!lost) root.dataset.ready = '1';
     }),
   );
   // for the scripts in tools/: draws one exact progress with the clock frozen
@@ -349,14 +366,9 @@ async function live() {
     progress,
   };
 }
-if (still) {
-  root.classList.remove('live');
-  root.classList.add('still');
-  root.dataset.ready = '1';
-} else
+if (still) showStill('1');
+else
   live().catch((err) => {
     console.error(err);
-    root.classList.remove('live');
-    root.classList.add('still');
-    root.dataset.ready = 'failed';
+    showStill('failed');
   });
