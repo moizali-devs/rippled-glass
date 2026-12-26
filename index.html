@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Moiz Ali, AI &amp; Automation Engineer. If it removes a manual step from something that matters, I build it."
+    />
+    <meta name="theme-color" content="#c3c4c6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Moiz Ali, AI &amp; Automation Engineer" />
+    <meta property="og:description" content="Sunlight through thick glass gathers into words." />
+    <!-- social networks need a full https:// address here once the page has a domain -->
+    <meta property="og:image" content="/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sunlight through a thick pane of glass writes Moiz Ali on a wall" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Moiz Ali, AI &amp; Automation Engineer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='8' y='3' width='16' height='26' rx='1.5' fill='%23dfe9e6' stroke='%230b5f4c' stroke-width='3'/></svg>"
+    />
+    <script>
+      try {
+        if (
+          !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          window.WebGL2RenderingContext &&
+          !/[?&]still/.test(location.search)
+        )
+          document.documentElement.classList.add('live');
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#contact">Skip to contact</a>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <main>
+      <section class="beat" data-beat="hero">
+        <h1>Moiz Ali <span>AI &amp; Automation Engineer</span></h1>
+        <p>If it removes a manual step from something that matters, I build it.</p>
+      </section>
+      <section class="beat" data-beat="devlens">
+        <h2>Ask a codebase a&nbsp;question</h2>
+        <div>
+          <p>
+            DevLens is our final-year team project, in progress. It cuts code at function and class boundaries, finds
+            the 8 closest pieces and answers with the file and lines.
+          </p>
+          <p class="fact">
+            “Where does yt-dlp decide the output file name?”
+            <span
+              >YoutubeDL.prepare_outtmpl, in yt_dlp/YoutubeDL.py, lines 1257 to 1486.
+              <a href="https://lens.moiz-ali.dev">Try the live demo</a></span
+            >
+          </p>
+        </div>
+      </section>
+      <section class="beat" data-beat="notes">
+        <h2>A call becomes a&nbsp;task list</h2>
+        <p>
+          Claude reads the transcript and pulls out the action items. A second pass checks them against the real task
+          list.
+        </p>
+        <p class="fact">Any task id that does not exist is dropped. The rest are filed.</p>
+      </section>
+      <section class="beat" data-beat="rules">
+        <h2>Rules decide, then AI&nbsp;writes</h2>
+        <div>
+          <p>I built a compliance assistant for a client in Discord. Fixed rules classify the case first.</p>
+          <p class="fact">Only then does AI write the case report, the appeal draft and the evidence checklist.</p>
+        </div>
+      </section>
+      <section class="beat" data-beat="guard">
+        <h2>Agents that rehearse&nbsp;first</h2>
+        <div>
+          <p>
+            AI agents help me run the automation platform.
+            <span class="steps"
+              ><span data-on="0.2">They try a dry run,</span> <span data-on="0.44">back up before they write,</span>
+              <span data-on="0.76">and log every change.</span></span
+            >
+          </p>
+          <p class="fact">274 incident and change logs, counted November 2026. Each stroke on the wall is one.</p>
+        </div>
+      </section>
+      <section class="beat" data-beat="reviews">
+        <h2>A million reviews, read for&nbsp;feeling</h2>
+        <div>
+          <p>A university project sorted about 1 million Amazon phone reviews into positive, neutral and negative.</p>
+          <p class="fact">
+            Down to battery, camera, screen and price. <span class="note">Pools are drawn equal on purpose.</span>
+          </p>
+        </div>
+      </section>
+      <section class="beat" data-beat="running">
+        <h2>And it keeps running</h2>
+        <div>
+          <p>
+            136 live n8n workflows, counted November 2026. A failed reply is retried every 10 minutes, up to 3 times.
+          </p>
+          <p class="fact">
+            <span data-on="-1">Databank held 29,184 companies in June 2026,</span>
+            <span data-on="0.6">and 393,836 in November 2026.</span>
+            <span class="note">One pane of light is one June.</span>
+          </p>
+        </div>
+      </section>
+      <section class="beat" data-beat="contact" id="contact">
+        <h2>What do you still do by&nbsp;hand?</h2>
+        <div>
+          <p>Email me, or book a 30 minute call.</p>
+          <p class="links">
+            <a class="main" href="mailto:moizpriv47@gmail.com">moizpriv47@gmail.com</a
+            ><a href="https://calendly.com/moizpriv47/30min">Book a call</a
+            ><a href="https://www.linkedin.com/in/automoiz">LinkedIn</a
+            ><a href="https://github.com/moizali-devs">GitHub</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

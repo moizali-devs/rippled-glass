@@ -1,0 +1,310 @@
+@import '@fontsource-variable/jost/wght.css';
+:root {
+  --ink: #0e1716;
+  --glass: #0a5847;
+  --paper: #c6c8ca;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: var(--paper);
+}
+body {
+  font:
+    400 clamp(17px, 1.32vw, 27px)/1.45 'Jost Variable',
+    'Century Gothic',
+    sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1,
+h2 {
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(36px, 3.5vw, 70px);
+}
+h1 {
+  font-size: clamp(25px, 2.15vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+  font-weight: 500;
+}
+h1 span {
+  display: block;
+  font-weight: 400;
+}
+a {
+  color: var(--ink);
+  font-weight: 500;
+  text-underline-offset: 0.28em;
+  text-decoration: underline 2px var(--glass);
+}
+.fact a {
+  white-space: nowrap;
+}
+a:focus-visible {
+  outline: 2px solid var(--glass);
+  outline-offset: 5px;
+}
+.beat p {
+  text-wrap: pretty;
+}
+.fact {
+  font-weight: 500;
+}
+.fact > span {
+  display: block;
+}
+.note {
+  font-weight: 400;
+}
+[data-on] {
+  font-weight: 500;
+  opacity: 0.86;
+  transition: opacity 0.5s;
+}
+[data-on].on,
+html:not(.live) [data-on] {
+  opacity: 1;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  align-items: center;
+}
+.links a {
+  padding: 6px 0;
+}
+.links .main {
+  background: var(--glass);
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 3px;
+}
+
+#stage {
+  display: none;
+}
+.live #stage {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.live[data-ready] #stage {
+  opacity: 1;
+}
+.live:not([data-ready]) [data-beat='hero'] {
+  opacity: 1;
+  visibility: visible;
+}
+.skip {
+  position: fixed;
+  z-index: 5;
+  left: 12px;
+  top: -80px;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+}
+.skip:focus {
+  top: 12px;
+}
+.live main {
+  height: 1500vh;
+}
+.beat > * + *,
+.beat div > * + * {
+  margin-top: 16px;
+}
+.live .beat {
+  position: fixed;
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  left: 5vw;
+  bottom: 6vh;
+  width: 56vw;
+}
+@media (min-aspect-ratio: 1/1) {
+  .live [data-beat='hero'] {
+    width: 30vw;
+  }
+  .live [data-beat='hero'] p {
+    margin-top: 10px;
+  }
+  .live :is([data-beat='devlens'], [data-beat='guard']) {
+    width: 22vw;
+    bottom: auto;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .live [data-beat='guard'] {
+    left: auto;
+    right: 3vw;
+    width: 21vw;
+  }
+  .live [data-beat='notes'] {
+    bottom: auto;
+    top: 11vh;
+    width: 27vw;
+  }
+  .live :is([data-beat='rules'], [data-beat='reviews'], [data-beat='running'], [data-beat='contact']) {
+    display: grid;
+    grid-template-columns: 22vw 1fr;
+    gap: 3.2vw;
+    align-items: start;
+  }
+  .live :is([data-beat='rules'], [data-beat='reviews'], [data-beat='running'], [data-beat='contact']) > div {
+    margin-top: 0.35em;
+  }
+  .live [data-beat='rules'] {
+    bottom: auto;
+    top: 6vh;
+    width: 50vw;
+    grid-template-columns: 21.5vw 1fr;
+    gap: 2vw;
+  }
+  .live :is([data-beat='reviews'], [data-beat='contact']) {
+    left: 39vw;
+  }
+  .live [data-beat='running'] {
+    bottom: auto;
+    top: 6.5vh;
+    width: 72vw;
+    grid-template-columns: 26vw 1fr;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  body {
+    font-size: clamp(17px, 2.5vw, 26px);
+    line-height: 1.38;
+  }
+  .live .beat {
+    left: 24px;
+    right: 24px;
+    width: auto;
+    bottom: calc(3svh + env(safe-area-inset-bottom));
+  }
+  .beat > * + *,
+  .beat div > * + * {
+    margin-top: 10px;
+  }
+  h2 {
+    font-size: clamp(33px, 8.6vw, 72px);
+  }
+  h1 {
+    font-size: clamp(25px, 6.6vw, 56px);
+  }
+}
+
+/* the still version: reduced motion, no WebGL or no script. A photograph per beat, the same words, ordinary scrolling */
+html:not(.live) .beat {
+  min-height: 100svh;
+  padding: 6vh 5vw;
+  display: grid;
+  align-content: end;
+  background: var(--paper) center / cover no-repeat;
+}
+@media (min-aspect-ratio: 1/1) {
+  html:not(.live) .beat {
+    grid-template-columns: 30vw;
+  }
+  html:not(.live) [data-beat='devlens'] {
+    grid-template-columns: 22vw;
+    align-content: center;
+  }
+  html:not(.live) [data-beat='notes'] {
+    grid-template-columns: 27vw;
+    align-content: start;
+    padding-top: 11vh;
+  }
+  html:not(.live) [data-beat='guard'] {
+    grid-template-columns: 21vw;
+    align-content: center;
+    justify-content: end;
+    padding-right: 3vw;
+  }
+  html:not(.live) [data-beat='rules'] {
+    grid-template-columns: 21.5vw 26.5vw;
+    gap: 2vw;
+    align-content: start;
+  }
+  html:not(.live) [data-beat='running'] {
+    grid-template-columns: 26vw 42.8vw;
+    gap: 3.2vw;
+    align-content: start;
+  }
+  html:not(.live) :is([data-beat='reviews'], [data-beat='contact']) {
+    grid-template-columns: 22vw 30.8vw;
+    gap: 3.2vw;
+    padding-left: 39vw;
+  }
+}
+html:not(.live) [data-beat='hero'] {
+  background-image: url(/stills/hero-wide.jpg);
+}
+html:not(.live) [data-beat='devlens'] {
+  background-image: url(/stills/devlens-wide.jpg);
+}
+html:not(.live) [data-beat='notes'] {
+  background-image: url(/stills/notes-wide.jpg);
+}
+html:not(.live) [data-beat='rules'] {
+  background-image: url(/stills/rules-wide.jpg);
+}
+html:not(.live) [data-beat='guard'] {
+  background-image: url(/stills/guard-wide.jpg);
+}
+html:not(.live) [data-beat='reviews'] {
+  background-image: url(/stills/reviews-wide.jpg);
+}
+html:not(.live) [data-beat='running'] {
+  background-image: url(/stills/running-wide.jpg);
+}
+html:not(.live) [data-beat='contact'] {
+  background-image: url(/stills/contact-wide.jpg);
+}
+@media (max-aspect-ratio: 1/1) {
+  html:not(.live) .beat {
+    padding: 24px 24px 3svh;
+  }
+  html:not(.live) [data-beat='hero'] {
+    background-image: url(/stills/hero-tall.jpg);
+  }
+  html:not(.live) [data-beat='devlens'] {
+    background-image: url(/stills/devlens-tall.jpg);
+  }
+  html:not(.live) [data-beat='notes'] {
+    background-image: url(/stills/notes-tall.jpg);
+  }
+  html:not(.live) [data-beat='rules'] {
+    background-image: url(/stills/rules-tall.jpg);
+  }
+  html:not(.live) [data-beat='guard'] {
+    background-image: url(/stills/guard-tall.jpg);
+  }
+  html:not(.live) [data-beat='reviews'] {
+    background-image: url(/stills/reviews-tall.jpg);
+  }
+  html:not(.live) [data-beat='running'] {
+    background-image: url(/stills/running-tall.jpg);
+  }
+  html:not(.live) [data-beat='contact'] {
+    background-image: url(/stills/contact-tall.jpg);
+  }
+}
